@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<!-- FUENTES BONITAS -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+    color:white;
+    font-family:'Inter', sans-serif;
+}
+
+/* SLIDER */
+.slider{
+    display:flex;
+    height:100vh;
+    transition:transform 1s ease-in-out;
+}
+
+.slide{
+    min-width:100vw;
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    overflow:hidden;
+}
+
+/* IMAGEN */
+.bg-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    filter:brightness(0.3);
+    z-index:0;
+}
+
+/* CONTENIDO */
+.content{
+    position:relative;
+    z-index:2;
+    max-width:600px; /* MÁS PEQUEÑO */
+    width:100%;
+    animation:fadeIn 1.5s ease;
+}
+
+/* TITULOS */
+h1{
+    font-family:'DM Serif Display', serif;
+    font-size:2.4rem; /* más discreto */
+    margin-bottom:25px;
+    text-align:left; /* ya no centrado */
+}
+
+/* TEXTO */
+p{
+    font-size:1.05rem; /* más pequeño */
+    line-height:1.8;
+    font-weight:300;
+    text-align:left; /* más natural */
+    white-space:normal;
+}
+
+/* BOTONES */
+.buttons{
+    margin-top:30px;
+    text-align:left;
+}
+
+button{
+    padding:12px 24px;
+    font-size:1rem;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin-right:10px;
+    transition:0.3s ease;
+}
+
+#yes{
+    background:white;
+    color:black;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:transparent;
+    color:white;
+    border:2px solid white;
+    position:absolute;
+}
+
+/* MUSICA */
+#musicBtn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    z-index:20;
+}
+
+/* PARTICULAS */
+.particle{
+    position:fixed;
+    top:-10px;
+    pointer-events:none;
+    animation:fall linear forwards;
+    z-index:10;
+}
+
+.name-pop{
+    position:fixed;
+    pointer-events:none;
+    font-family:'DM Serif Display', serif;
+    font-size:1.6rem;
+    color:white;
+    text-shadow:
+        0 0 8px rgba(255,255,255,0.9),
+        0 0 20px rgba(255,105,180,0.8);
+    transform:translate(-50%, -50%);
+    animation:floatName 2.5s ease forwards;
+    z-index:25;
+    white-space:nowrap;
+}
+
+
+@keyframes floatName{
+    0%{
+        opacity:0;
+        transform:translate(-50%, -20px) scale(0.7);
+    }
+    20%{
+        opacity:1;
+        transform:translate(-50%, -40px) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translate(-50%, -120px) scale(1.2);
+    }
+}
+
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.indicator{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.8rem;
+    opacity:0.7;
+}
+
+</style>
+</head>
+<body>
+
+<button id="musicBtn">🎵 Música</button>
+
+<audio id="music" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slider" id="slider">
+
+    <div class="slide">
+        <img src="foto1.jpg" class="bg-image">
+        <div class="content">
+            <h1>Hola mi amor</h1>
+            <p>
+Fatima, desde que llegaste a mi vida,
+todo tiene un color diferente, un color más vivo de todos los que pude imaginar.
+
+No sé en qué momento pasaste
+de ser alguien especial, una usuario de internet
+a convertirte en mi persona favorita,
+en mi pensamiento constante,
+y en mi lugar seguro, en mi hogar.
+<br><br>
+Hoy no solo quiero decirte
+lo mucho que te amo.
+
+Quiero recordarte…
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="foto2.jpg" class="bg-image">
+        <div class="content">
+            <h1>Nuestra Historia</h1>
+            <p>
+Nuestra historia empezó
+como empiezan las mejores cosas:
+sin planearlo demasiado,
+pero con una conexión
+que se sentía diferente.
+
+Desde nuestras primeras conversaciones
+supe que había algo especial.
+<br><br>
+Cada risa que compartimos por stickers de meta,
+cada mensaje hablando tonterias,
+cada momento que compartimos juntos desde que convivimos en persona,
+todo eso fue construyendo algo hermoso…
+algo nuestro.
+<br><br>
+No fue casualidad.
+Fue, como tu dices, el destino.
+Fue elección.
+Y sobre todo… fue corazón.
+<br><br>
+Y cada día que pasa
+escribimos un nuevo capítulo
+que me hace sentir
+el más afortunado.
+<br><br>
+La imagen de fondo, representa para mi, la primera vez que estuvimos tan cerca, y queria guardar el momento en una imagen. Estas pequeñas cosas son...
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="foto3.jpg" class="bg-image">
+        <div class="content">
+            <h1>Momentos que Amo</h1>
+            <p>
+Amo cuando sonríes
+y el mundo parece detenerse.
+Amo cómo me haces sentir
+importante,
+querido,
+y en casa.
+<br><br>
+Pero sobre todo,
+amo los pequeños momentos:
+cuando te miro existir,
+cuando simplemente estamos juntos,
+sin necesidad de decir nada.
+<br><br>
+Esos momentos
+son los que quiero seguir acumulando contigo.
+
+No solo este 14 de febrero…
+
+Sino todos los días que vengan.
+<br><br>
+Por eso quería preguntarte si…
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="foto4.jpg" class="bg-image">
+        <div class="content">
+            <h1>¿Quieres ser mi San Valentín?</h1>
+            <div class="buttons">
+                <button id="yes">Sí ❤️</button>
+                <button id="no">No</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="indicator">Haz click para avanzar, Fatimita →</div>
+
+
+
+<script>
+let slider = document.getElementById("slider");
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+slider.style.width = slides.length * 100 + "vw";
+
+function nextSlide(){
+    if(index < slides.length - 1){
+        index++;
+        slider.style.transform = "translateX(-" + index * 100 + "vw)";
+    }
+}
+
+/* IMPORTANTE: evitar doble avance */
+document.body.addEventListener("click", function(e){
+    if(
+        !e.target.closest("#yes") &&
+        !e.target.closest("#no") &&
+        !e.target.closest("#musicBtn")
+    ){
+        nextSlide();
+        startMusic();
+    }
+});
+
+/* BOTON NO ESCAPA */
+let noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", function(e){
+    e.stopPropagation();
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* MUSICA */
+let music = document.getElementById("music");
+let btn = document.getElementById("musicBtn");
+let playing = false;
+
+function startMusic(){
+    if(!playing){
+        music.volume = 0;
+        music.play();
+        fadeInAudio();
+        btn.innerHTML = "⏸ Pausar";
+        playing = true;
+    }
+}
+
+btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(!playing){
+        startMusic();
+    } else {
+        music.pause();
+        btn.innerHTML = "🎵 Música";
+        playing = false;
+    }
+});
+
+function fadeInAudio(){
+    let vol = 0;
+    let interval = setInterval(function(){
+        if(vol < 1){
+            vol += 0.05;
+            music.volume = vol;
+        } else {
+            clearInterval(interval);
+        }
+    }, 200);
+}
+
+/* PARTICULAS */
+function createParticle(){
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+
+    const symbols = ["💖","🌸","🌹","💕","🌺"];
+    particle.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+
+    particle.style.left = Math.random() * window.innerWidth + "px";
+    particle.style.fontSize = (15 + Math.random()*25) + "px";
+    particle.style.animationDuration = (4 + Math.random()*4) + "s";
+
+    document.body.appendChild(particle);
+    setTimeout(()=>particle.remove(),8000);
+}
+
+setInterval(createParticle, 300);
+
+/* EXPLOSION */
+document.getElementById("yes").addEventListener("click", function(e){
+    e.stopPropagation();
+    for(let i=0;i<60;i++){
+        setTimeout(createParticle, i*40);
+    }
+    alert("Más te valia canijita hermosa. Gracias por ser mi novia, te amo con todo mi corazón, nada que no te hubiera dicho antes. ❤️");
+});
+
+/* NOMBRES FUTUROS 💕 */
+const babyNames = [
+    "👶💖 DAMIÁN 💖👶",
+    "👶💕 VICKY 💕👶",
+    "👶🌸 MARIELI 🌸👶"
+];
+
+let babyIndex = 0;
+
+function showBabyName(x, y){
+    const name = document.createElement("div");
+    name.className = "name-pop";
+
+    name.innerHTML = babyNames[babyIndex];
+
+    babyIndex++;
+    if(babyIndex >= babyNames.length) babyIndex = 0;
+
+    name.style.left = x + "px";
+    name.style.top = y + "px";
+
+    document.body.appendChild(name);
+    setTimeout(()=> name.remove(), 2500);
+}
+
+/* APARECE DONDE HAGA CLICK */
+document.body.addEventListener("click", function(e){
+
+    if(
+        !e.target.closest("#yes") &&
+        !e.target.closest("#no") &&
+        !e.target.closest("#musicBtn")
+    ){
+        showBabyName(e.clientX, e.clientY);
+    }
+
+});
+
+</script>
+
+</body>
+</html>
